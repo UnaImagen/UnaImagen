@@ -1,27 +1,33 @@
-name: Build and Deploy
-on: [push]
+name: Hugo build
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout 🛎️
-        uses: actions/checkout@v2
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - name: Build 🔧
-        uses: jakejarvis/hugo-build-action@master
-        with:
-          args: --minify --buildDrafts
+      - name: Install Hugo 0.111.3 extended
+        run: |
+          archive=hugo_extended_0.111.3_linux-amd64.tar.gz
+          install_dir=$(mktemp -d "$RUNNER_TEMP/hugo.XXXXXX")
+          cd "$install_dir"
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "$archive" "https://github.com/gohugoio/hugo/releases/download/v0.111.3/$archive"
+          echo "b382aacb522a470455ab771d0e8296e42488d3ea4e61fe49c11c32ec7fb6ee8b  $archive" | sha256sum --check --strict
+          tar -xzf "$archive" hugo
+          echo "$install_dir" >> "$GITHUB_PATH"
 
-      #- uses: actions/upload-artifact@master
-      #  with:
-      #   name: website
-      #   path: './public'
-
-      - name: Deploy 🚀
-        uses: JamesIves/github-pages-deploy-action@releases/v3
-        with:
-          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
-          BRANCH: gh-pages # The branch the action should deploy to.
-          FOLDER: public # The folder the action should deploy.
+      - name: Build
+        run: hugo --minify --buildDrafts
