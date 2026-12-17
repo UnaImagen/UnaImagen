@@ -181,9 +181,12 @@ htmltools::div(
          )
       ) %>%
       htmlwidgets::onRender(
-         "$(function() {
-            $('.updatemenu-item-text').click();
-         });"
+         "function(el, x) {
+            var play = x.layout.updatemenus[0].buttons[0];
+            HTMLWidgets.addPostRenderHandler(function() {
+               Plotly.animate(el, play.args[0], play.args[1]);
+            });
+         }"
       )
 )
 ```
