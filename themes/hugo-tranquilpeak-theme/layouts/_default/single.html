@@ -21,6 +21,12 @@
               {{/* Legacy Hugo excluded manual summaries from HTML article bodies. */}}
               {{ if and (ge hugo.Version "0.134.0") .File (eq .File.Ext "html") (in .RawContent "<!--more-->") }}
                 {{ $content = .ContentWithoutSummary }}
+                {{/* A generated HTML article can declare widget assets before its summary boundary. */}}
+                {{ $assetPattern := partial "post/widget-asset-pattern.html" . }}
+                {{ $bodyAssets := findRE $assetPattern $content }}
+                {{ range complement $bodyAssets (findRE $assetPattern .Summary | uniq) }}
+                  {{ . | safeHTML }}
+                {{ end }}
               {{ end }}
               {{ (replaceRE "<!--\\s*[t|T][o|O][c|C]\\s*-->" (printf "<h1 id=\"table-of-contents\">%s</h1>%s" (i18n "post.toc") .TableOfContents) $content) | safeHTML }}
               {{ partial "post/gallery.html" . }}

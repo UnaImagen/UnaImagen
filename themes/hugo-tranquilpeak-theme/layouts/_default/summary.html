@@ -45,7 +45,9 @@
       {{ else if and .File (eq .File.Ext "html") (not (in .RawContent "<!--more-->")) }}
         {{ .Summary | plainify }}
       {{ else }}
-        {{ .Summary }}
+        {{/* An inert marker keeps Tranquilpeak's first-child paragraph spacing. */}}
+        {{ $assets := printf "(?:(?:%s)\\s*)+" (partial "post/widget-asset-pattern.html" .) }}
+        {{ replaceRE $assets "<template></template>" .Summary | safeHTML }}
       {{ end }}
       <p>
         <a href="{{ .Permalink }}" class="postShorten-excerpt_link link">{{ i18n "post.read_more" }}</a>
