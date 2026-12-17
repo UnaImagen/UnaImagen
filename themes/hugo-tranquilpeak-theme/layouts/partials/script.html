@@ -1,7 +1,5 @@
 <!--EXTERNAL SCRIPTS-->
-{{ if eq .Site.Params.syntaxHighlighter "highlight.js" }}
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js" integrity="sha256-/BfiIkHlHoVihZdc6TFuj7MmJ0TWcWsMXkeDFwhi0zw=" crossorigin="anonymous"></script>
-{{ else if eq .Site.Params.syntaxHighlighter "prism.js" }}
+{{ if eq .Site.Params.syntaxHighlighter "prism.js" }}
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.8.3/prism.min.js" integrity="sha256-haEv2ilTk2sXcJaGbkTtErRCHy/qGt3g+bGbgPf5OTY=" crossorigin="anonymous"></script>
 {{ end }}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.7/js/jquery.fancybox.min.js" integrity="sha256-GEAnjcTqVP+vBp3SSc8bEDQqvWAZMiHyUSIorrWwH50=" crossorigin="anonymous"></script>
@@ -20,6 +18,10 @@
 window.onload = updateMinWidth;
 window.onresize = updateMinWidth;
 document.getElementById("sidebar").addEventListener("transitionend", updateMinWidth);
+// Keep Tranquilpeak's code block styling for pre-rendered HTML and Hugo output.
+document.querySelectorAll('pre > code').forEach(function(block) {
+  block.classList.add('codeblock');
+});
 function updateMinWidth() {
   var sidebar = document.getElementById("sidebar");
   var main = document.getElementById("main");
@@ -30,19 +32,6 @@ function updateMinWidth() {
   main.style.minWidth = `calc(${w1} - ${w2} - ${w3})`;
 }
 </script>
-{{ if eq .Site.Params.syntaxHighlighter "highlight.js" }}
-<script>
-$(document).ready(function() {
-  hljs.configure({ classPrefix: '', useBR: false });
-  $('pre.code-highlight > code, pre > code').each(function(i, block) {
-    if (!$(this).hasClass('codeblock')) {
-      $(this).addClass('codeblock');
-    }
-    hljs.highlightBlock(block);
-  });
-});
-</script>
-{{ end }}
 {{ if .IsPage }}
   {{ if not (eq .Params.comments false) }}
     {{ if .Site.DisqusShortname }}
