@@ -25,6 +25,7 @@
 <html lang="{{ .Site.LanguageCode }}">
   <head>
     {{ partial "head_start.html" . }}
+    <script src="{{ "rmarkdown-libs/jquery/jquery.min.js" | relURL }}"></script>
     {{ partial "meta.html" . }}
     <title>{{ with .Title }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }}</title>
 

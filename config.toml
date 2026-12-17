@@ -216,10 +216,6 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_files$", "_cache$"]
   [[params.customJS]]
     src = "rmarkdown-libs/d3/d3.min.js"
 
-  # jquery
-  [[params.customJS]]
-    src = "rmarkdown-libs/jquery/jquery.min.js"
-
   # htmlwidgets
   [[params.customJS]]
     src = "rmarkdown-libs/htmlwidgets/htmlwidgets.js"
