@@ -23,7 +23,8 @@ if (sidebar && menuButton) {
   new MutationObserver(syncSidebar).observe(sidebar, {attributes: true, attributeFilter: ['class']});
   window.addEventListener('resize', syncSidebar);
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true' &&
+    if (event.key === 'Escape' && !event.defaultPrevented &&
+        !document.querySelector('.fancybox-wrap') && menuButton.getAttribute('aria-expanded') === 'true' &&
         (sidebar.contains(document.activeElement) || document.activeElement === menuButton)) {
       if (sidebar.classList.contains('processing')) closePending = true;
       else menuButton.click();
