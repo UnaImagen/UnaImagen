@@ -10,15 +10,19 @@
 #    For developpers, if you modify this theme, put your images in `source/images` folder and use grunt task `build` to synchronize assets
 
 baseURL = "https://www.unaimagen.uy/"
-languageCode = "es-es"
 defaultContentLanguage = "es-es"
 title = "Una Imagen"
 theme = "hugo-tranquilpeak-theme"
-# disqusShortname = "hugo-tranquilpeak-theme"
-# googleAnalytics = "UA-123-45"
-paginate = 7
 canonifyurls = true
 ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_files$", "_cache$"]
+
+[services]
+  # disqus.shortname = "hugo-tranquilpeak-theme"
+  # googleAnalytics.id = "G-XXXXXXXXXX"
+
+[security]
+  # Publish the reviewed R Markdown output alongside regular Markdown.
+  allowContent = ['^text/(html|markdown)$']
 
 [markup.highlight]
   style = "github"
@@ -30,19 +34,6 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_files$", "_cache$"]
   tag = "tags"
   category = "categories"
   archive = "archives"
-
-[author]
-  name = "Una imagen vale más que mil palabras"
-  # bio = " "
-  # job = "Uruguay, en gráficos estadísticos"
-  location = "Uruguay"
-  # Your Gravatar email. Overwrite `author.picture` everywhere in the blog
-  # gravatarEmail = "unaimagen.uy@gmail.com"
-  # Your profile picture
-  # Overwritten by your gravatar image if `author.gravatarEmail` is filled
-  picture = "una_imagen.svg"
-  # Your Twitter username without the @. E.g : thibaudlepretre
-  twitter = "unaimagenuy"
 
 # Menu Configuration
 [[menu.main]]
@@ -108,6 +99,7 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_files$", "_cache$"]
   url = "https://github.com/UnaImagen/UnaImagen/blob/master/CODE_OF_CONDUCT.md"
 
 [params]
+  postsPerPage = 7
   # Customize date format use to render blog post date, categories and other
   # You must use date format used by Go Time package https://golang.org/pkg/time/
   # Months (not work with short month like "jan", "feb", etc) are translated if translation exists on i18n folders
@@ -313,3 +305,16 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_files$", "_cache$"]
   # Customize copyright value "© 2017 <CUSTOMIZATION>. All Rights Reserved"
   # [params.footer]
   #   copyright = "<a href=\"https://github.com/kakawait\">kakawait</a>"
+
+[params.author]
+  name = "Una imagen vale más que mil palabras"
+  # bio = " "
+  # job = "Uruguay, en gráficos estadísticos"
+  location = "Uruguay"
+  # Your Gravatar email. Overwrite `author.picture` everywhere in the blog
+  # gravatarEmail = "unaimagen.uy@gmail.com"
+  # Your profile picture
+  # Overwritten by your gravatar image if `author.gravatarEmail` is filled
+  picture = "una_imagen.svg"
+  # Your Twitter username without the @. E.g : thibaudlepretre
+  twitter = "unaimagenuy"
