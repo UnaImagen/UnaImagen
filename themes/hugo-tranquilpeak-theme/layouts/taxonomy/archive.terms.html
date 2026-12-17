@@ -3,13 +3,13 @@
     <div id="blog">
       {{ partial "header.html" . }}
       {{ partial "sidebar.html" . }}
-      <div id="main" data-behavior="{{ .Scratch.Get "sidebarBehavior" }}"
+      <div id="main" role="main" tabindex="-1" data-behavior="{{ .Scratch.Get "sidebarBehavior" }}"
         class="{{ with .Params.coverImage }}hasCover{{ end }}
                {{ if eq .Params.coverMeta "out" }}hasCoverMetaOut{{ else }}hasCoverMetaIn{{ end }}
                {{ with .Params.coverCaption }}hasCoverCaption{{ end }}">
         <div id="archives" class="main-content-wrap">
           <form id="filter-form" action="#">
-            <input name="date" type="text" class="form-control input--xlarge" placeholder="{{ i18n "global.search_date" }}" autofocus="autofocus">
+            <input name="date" type="text" class="form-control input--xlarge" placeholder="{{ i18n "global.search_date" }}" aria-label="{{ i18n "global.search_date" }}">
           </form>
           {{ partial "archive-post.html" (where .Site.RegularPages "Type" "post") }}
         </div>

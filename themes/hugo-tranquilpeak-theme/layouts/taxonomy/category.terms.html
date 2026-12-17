@@ -36,15 +36,15 @@
       {{ partial "header.html" . }}
       {{ partial "sidebar.html" . }}
       {{ partial "post/header-cover.html" . }}
-      <div id="main" data-behavior="{{ .Scratch.Get "sidebarBehavior" }}"
+      <div id="main" role="main" tabindex="-1" data-behavior="{{ .Scratch.Get "sidebarBehavior" }}"
         class="{{ with .Params.coverImage }}hasCover{{ end }}
                {{ if eq .Params.coverMeta "out" }}hasCoverMetaOut{{ else }}hasCoverMetaIn{{ end }}
                {{ with .Params.coverCaption }}hasCoverCaption{{ end }}">
 
         <div id="categories-archives" class="main-content-wrap">
-          <form id="filter-form" action="##">
+          <form id="filter-form" action="#">
             <input name="category" type="text" class="form-control input--xlarge"
-                   placeholder="{{ i18n "global.search_category" }}" autofocus="autofocus">
+                   placeholder="{{ i18n "global.search_category" }}" aria-label="{{ i18n "global.search_category" }}">
           </form>
           <h5 class="archive-result text-color-base text-xlarge"
               data-message-zero="{{ i18n "global.categories_found.zero" }}"

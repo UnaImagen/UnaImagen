@@ -1,11 +1,11 @@
 <div class="post-actions-wrap">
   {{ if not (eq .Params.showActions false) }}
-      <nav {{ if eq .Params.showPagination false }}style="visibility: hidden"{{ end }}>
+      <nav aria-label="{{ i18n "a11y.adjacent_posts" }}" {{ if eq .Params.showPagination false }}style="visibility: hidden"{{ end }}>
         <ul class="post-actions post-action-nav">
           {{ if .Site.Params.swapPaginator }}
             <li class="post-action">
               {{ with .PrevInSection }}
-                <a class="post-action-btn btn btn--default tooltip--top" href="{{ .RelPermalink }}" data-tooltip="{{ .Title }}">
+                <a class="post-action-btn btn btn--default tooltip--top" href="{{ .RelPermalink }}" aria-label="{{ .Title }}" data-tooltip="{{ .Title }}">
               {{ else }}
                 <a class="post-action-btn btn btn--disabled">
               {{ end }}
@@ -15,7 +15,7 @@
             </li>
             <li class="post-action">
               {{ with .NextInSection }}
-                <a class="post-action-btn btn btn--default tooltip--top" href="{{ .RelPermalink }}" data-tooltip="{{ .Title }}">
+                <a class="post-action-btn btn btn--default tooltip--top" href="{{ .RelPermalink }}" aria-label="{{ .Title }}" data-tooltip="{{ .Title }}">
               {{ else }}
                 <a class="post-action-btn btn btn--disabled">
               {{ end }}
@@ -26,7 +26,7 @@
           {{ else }}
             <li class="post-action">
               {{ with .NextInSection }}
-                <a class="post-action-btn btn btn--default tooltip--top" href="{{ .RelPermalink }}" data-tooltip="{{ .Title }}">
+                <a class="post-action-btn btn btn--default tooltip--top" href="{{ .RelPermalink }}" aria-label="{{ .Title }}" data-tooltip="{{ .Title }}">
               {{ else }}
                 <a class="post-action-btn btn btn--disabled">
               {{ end }}
@@ -36,7 +36,7 @@
             </li>
             <li class="post-action">
               {{ with .PrevInSection }}
-                <a class="post-action-btn btn btn--default tooltip--top" href="{{ .RelPermalink }}" data-tooltip="{{ .Title }}">
+                <a class="post-action-btn btn btn--default tooltip--top" href="{{ .RelPermalink }}" aria-label="{{ .Title }}" data-tooltip="{{ .Title }}">
               {{ else }}
                 <a class="post-action-btn btn btn--disabled">
               {{ end }}
@@ -48,9 +48,9 @@
         </ul>
       </nav>
     <ul class="post-actions post-action-share" >
-      {{ if (not (eq .Params.showSocial false)) }}
+      {{ if and (not (eq .Params.showSocial false)) .Site.Params.sharingOptions }}
         <li class="post-action hide-lg hide-md hide-sm">
-          <a class="post-action-btn btn btn--default btn-open-shareoptions" href="#btn-open-shareoptions">
+          <a class="post-action-btn btn btn--default btn-open-shareoptions" href="#share-options-bar" aria-label="{{ i18n "a11y.share" }}">
             <i class="fa fa-share-alt"></i>
           </a>
         </li>
@@ -64,16 +64,16 @@
       {{ end }}
       {{ if and (not (eq .Params.comments false)) .Site.Config.Services.Disqus.Shortname }}
         <li class="post-action">
-          <a class="post-action-btn btn btn--default" href="#disqus_thread">
+          <a class="post-action-btn btn btn--default" href="#disqus_thread" aria-label="{{ i18n "a11y.comments" }}">
             <i class="fa fa-comment-o"></i>
           </a>
         </li>
       {{ end }}
       <li class="post-action">
         {{ if findRE "<!--\\s*[t|T][o|O][c|C]\\s*-->" .Content }}
-          <a class="post-action-btn btn btn--default" href="#table-of-contents">
+          <a class="post-action-btn btn btn--default" href="#table-of-contents" aria-label="{{ i18n "post.toc" }}">
         {{ else }}
-          <a class="post-action-btn btn btn--default" href="#">
+          <a class="post-action-btn btn btn--default" href="#blog" aria-label="{{ i18n "a11y.back_to_top" }}">
         {{ end }}
           <i class="fa fa-list"></i>
         </a>

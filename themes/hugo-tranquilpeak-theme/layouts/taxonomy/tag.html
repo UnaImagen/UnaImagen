@@ -6,7 +6,7 @@
       {{ if or (not (isset .Site.Params "tagPagination")) (.Site.Params.tagPagination) }}
         {{ partial "post/header-cover.html" . }}
       {{ end }}
-      <div id="main" data-behavior="{{ .Scratch.Get "sidebarBehavior" }}"
+      <div id="main" role="main" tabindex="-1" data-behavior="{{ .Scratch.Get "sidebarBehavior" }}"
         class="{{ with .Params.coverimage }}hasCover{{ end }}
                {{ if eq .Params.covermeta "out" }}hasCoverMetaOut{{ else }}hasCoverMetaIn{{ end }}
                {{ with .Params.coverCaption }}hasCoverCaption{{ end }}">
@@ -21,7 +21,7 @@
         {{ else }}
           <div id="archives" class="main-content-wrap">
             <form id="filter-form" action="#">
-              <input name="date" type="text" class="form-control input--xlarge" placeholder="{{ i18n "global.search_date" }}" autofocus="autofocus">
+              <input name="date" type="text" class="form-control input--xlarge" placeholder="{{ i18n "global.search_date" }}" aria-label="{{ i18n "global.search_date" }}">
             </form>
             {{ partial "archive-post.html" (where .Data.Pages "Type" "post") }}
           </div>

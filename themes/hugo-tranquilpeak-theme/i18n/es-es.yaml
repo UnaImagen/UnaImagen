@@ -155,3 +155,27 @@
 
 - id: "date.month.december"
   translation: "Diciembre"
+
+- id: "a11y.skip"
+  translation: "Ir al contenido principal"
+
+- id: "a11y.navigation"
+  translation: "Navegación principal"
+
+- id: "a11y.close_about"
+  translation: "Cerrar Acerca de"
+
+- id: "a11y.adjacent_posts"
+  translation: "Artículos anterior y siguiente"
+
+- id: "a11y.share"
+  translation: "Compartir"
+
+- id: "a11y.comments"
+  translation: "Comentarios"
+
+- id: "a11y.back_to_top"
+  translation: "Volver arriba"
+
+- id: "a11y.widget"
+  translation: "Visualización interactiva: %s"
