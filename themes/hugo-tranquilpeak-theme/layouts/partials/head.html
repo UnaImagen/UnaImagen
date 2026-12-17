@@ -9,20 +9,20 @@
 {{- else -}}
   {{- .Scratch.Set "sidebarBehavior" .Site.Params.sidebarBehavior -}}
 {{- end -}}
-<!-- Fix hugo 0.17 expects ".Site.Author.gravatarEmail" whereas hugo 0.18 expects ".Site.Author.gravataremail" -->
-{{- if .Site.Author.gravatarEmail -}}
-  {{- .Scratch.Set "gravatarEmail" .Site.Author.gravatarEmail -}}
+<!-- Fix hugo 0.17 expects ".Site.Params.author.gravatarEmail" whereas hugo 0.18 expects ".Site.Params.author.gravataremail" -->
+{{- if .Site.Params.author.gravatarEmail -}}
+  {{- .Scratch.Set "gravatarEmail" .Site.Params.author.gravatarEmail -}}
 {{- end -}}
-{{- if .Site.Author.gravataremail -}}
-  {{- .Scratch.Set "gravatarEmail" .Site.Author.gravataremail -}}
+{{- if .Site.Params.author.gravataremail -}}
+  {{- .Scratch.Set "gravatarEmail" .Site.Params.author.gravataremail -}}
 {{- end -}}
 {{- if .Scratch.Get "gravatarEmail" -}}
   {{- .Scratch.Set "authorPicture" (printf "https://www.gravatar.com/avatar/%s" (urlize (md5 (.Scratch.Get "gravatarEmail")))) -}}
-{{- else if .Site.Author.picture -}}
-  {{- .Scratch.Set "authorPicture" (absURL .Site.Author.picture) -}}
+{{- else if .Site.Params.author.picture -}}
+  {{- .Scratch.Set "authorPicture" (absURL .Site.Params.author.picture) -}}
 {{- end -}}
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode }}">
+<html lang="{{ .Site.Language.Lang }}">
   <head>
     {{ partial "head_start.html" . }}
     <script src="{{ "rmarkdown-libs/jquery/jquery.min.js" | relURL }}"></script>
@@ -34,7 +34,7 @@
       <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ .RelPermalink }}">
     {{ end }}
 
-    {{ with .Site.Author.googleplus }}
+    {{ with .Site.Params.author.googleplus }}
       <link rel="publisher" href="https://plus.google.com/{{ . | urlize }}">
     {{ end }}
 
@@ -56,10 +56,8 @@
       {{ end }}
     {{ end }}
 
-    {{ if .Params.ga.async }}
-      {{ template "_internal/google_analytics_async.html" . }}
-    {{ else }}
-      {{ template "_internal/google_analytics.html" . }}
+    {{ if .Site.Config.Services.GoogleAnalytics.ID }}
+      {{ partial "google_analytics.html" . }}
     {{ end }}
     {{ partial "head_end.html" . }}
   </head>

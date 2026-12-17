@@ -18,14 +18,14 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install Hugo 0.111.3 extended
+      - name: Install Hugo 0.172.3 extended
         run: |
-          archive=hugo_extended_0.111.3_linux-amd64.tar.gz
+          archive=hugo_extended_0.172.3_linux-amd64.tar.gz
           install_dir=$(mktemp -d "$RUNNER_TEMP/hugo.XXXXXX")
           cd "$install_dir"
           curl --fail --silent --show-error --location --retry 3 \
-            --output "$archive" "https://github.com/gohugoio/hugo/releases/download/v0.111.3/$archive"
-          echo "b382aacb522a470455ab771d0e8296e42488d3ea4e61fe49c11c32ec7fb6ee8b  $archive" | sha256sum --check --strict
+            --output "$archive" "https://github.com/gohugoio/hugo/releases/download/v0.172.3/$archive"
+          echo "b05a8b1bb32e36b4e87e83b9f3ea26ccb1376c52385b9e9b919ddcf4832ad57f  $archive" | sha256sum --check --strict
           tar -xzf "$archive" hugo
           echo "$install_dir" >> "$GITHUB_PATH"
 

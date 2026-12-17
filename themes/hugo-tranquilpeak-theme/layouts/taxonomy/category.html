@@ -12,7 +12,7 @@
                {{ with .Params.coverCaption }}hasCoverCaption{{ end }}">
         {{ if or (not (isset .Site.Params "categoryPagination")) (.Site.Params.categoryPagination) }}
           <section class="postShorten-group main-content-wrap">
-            {{ $paginator := .Paginate (where .Data.Pages "Type" "post") }}
+            {{ $paginator := .Paginate (where .Data.Pages "Type" "post") .Site.Params.postsPerPage }}
             {{ range $paginator.Pages }}
               {{ .Render "summary" }}
             {{ end }}

@@ -42,6 +42,8 @@
     <div class="postShorten-excerpt" itemprop="articleBody">
       {{ if .Params.Summary }}
         {{ .Params.Summary | markdownify }}
+      {{ else if and .File (eq .File.Ext "html") (not (in .RawContent "<!--more-->")) }}
+        {{ .Summary | plainify }}
       {{ else }}
         {{ .Summary }}
       {{ end }}
