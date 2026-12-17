@@ -1,0 +1,3 @@
+{{- /* Match the external scripts and stylesheets declared by R Markdown, excluding inline widget data. */ -}}
+{{- $path := `["']?(?:(?:https?://[^/"'\s]+)?/|\./)?rmarkdown-libs/[^"'\s>]+` -}}
+{{- return (printf `(?i)<script\b[^>]*\ssrc\s*=\s*%s[^>]*>\s*</script\s*>|<link\b[^>]*\shref\s*=\s*%s[^>]*>` $path $path) -}}
