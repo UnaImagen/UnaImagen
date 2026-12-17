@@ -19,8 +19,17 @@ HTMLWidgets.widget({
     
     // Plotly.relayout() mutates the plot input object, so make sure to 
     // keep a reference to the user-supplied width/height *before*
-    // we call Plotly.plot();
+    // we call Plotly.newPlot().
     var lay = x.layout || {};
+    // The archived widgets use the legacy string form for axis titles.
+    Object.keys(lay).filter(function(key) {
+      return /^[xy]axis[0-9]*$/.test(key);
+    }).forEach(function(key) {
+      var axis = lay[key];
+      if (axis && typeof axis.title === "string") {
+        axis.title = {text: axis.title};
+      }
+    });
     instance.width = lay.width;
     instance.height = lay.height;
     instance.autosize = lay.autosize || true;
@@ -156,26 +165,9 @@ HTMLWidgets.widget({
       }
     }
     
-    // if no plot exists yet, create one with a particular configuration
-    if (!instance.plotly) {
-      
-      var plot = Plotly.plot(graphDiv, x);
-      instance.plotly = true;
-      
-    } else {
-      
-      // this is essentially equivalent to Plotly.newPlot(), but avoids creating 
-      // a new webgl context
-      // https://github.com/plotly/plotly.js/blob/2b24f9def901831e61282076cf3f835598d56f0e/src/plot_api/plot_api.js#L531-L532
+    var plot = Plotly.newPlot(graphDiv, x);
+    instance.plotly = true;
 
-      // TODO: restore crosstalk selections?
-      Plotly.purge(graphDiv);
-      // TODO: why is this necessary to get crosstalk working?
-      graphDiv.data = undefined;
-      graphDiv.layout = undefined;
-      var plot = Plotly.plot(graphDiv, x);
-    }
-    
     // Trigger plotly.js calls defined via `plotlyProxy()`
     plot.then(function() {
       if (HTMLWidgets.shinyMode) {
