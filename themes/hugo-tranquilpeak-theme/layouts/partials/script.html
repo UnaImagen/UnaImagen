@@ -17,7 +17,7 @@
 <script lang="javascript">
 window.onload = updateMinWidth;
 window.onresize = updateMinWidth;
-document.getElementById("sidebar").addEventListener("transitionend", updateMinWidth);
+document.getElementById("sidebar")?.addEventListener("transitionend", updateMinWidth);
 // Keep Tranquilpeak's code block styling for pre-rendered HTML and Hugo output.
 document.querySelectorAll('pre > code').forEach(function(block) {
   block.classList.add('codeblock');
@@ -25,6 +25,7 @@ document.querySelectorAll('pre > code').forEach(function(block) {
 function updateMinWidth() {
   var sidebar = document.getElementById("sidebar");
   var main = document.getElementById("main");
+  if (!sidebar || !main) return;
   main.style.minWidth = "";
   var w1 = getComputedStyle(main).getPropertyValue("min-width");
   var w2 = getComputedStyle(sidebar).getPropertyValue("width");

@@ -60,7 +60,7 @@
     </div>
   </div>
   {{ if and (.Scratch.Get "thumbnailImage") (ne (.Scratch.Get "thumbnailImagePosition") "top")}}
-    <a href="{{ .Permalink }}">
+    <a href="{{ .Permalink }}" aria-label="{{ .Title }}">
       <div class="postShorten-thumbnailimg">
         <img alt="" itemprop="image" src="{{ .Scratch.Get "thumbnailImage" }}"/>
       </div>

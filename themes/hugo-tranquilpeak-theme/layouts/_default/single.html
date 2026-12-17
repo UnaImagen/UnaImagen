@@ -4,7 +4,7 @@
       {{ partial "header.html" . }}
       {{ partial "sidebar.html" . }}
       {{ partial "post/header-cover.html" . }}
-      <div id="main" data-behavior="{{ .Scratch.Get "sidebarBehavior" }}"
+      <div id="main" role="main" tabindex="-1" data-behavior="{{ .Scratch.Get "sidebarBehavior" }}"
         class="{{ with .Params.coverimage }}hasCover{{ end }}
                {{ if eq .Params.covermeta "out" }}hasCoverMetaOut{{ else }}hasCoverMetaIn{{ end }}
                {{ with .Params.coverCaption }}hasCoverCaption{{ end }}">
@@ -15,7 +15,7 @@
           {{ if or (not .Params.coverimage) (eq .Params.covermeta "out") }}
             {{ partial "post/header.html" . }}
           {{ end }}
-          <div class="post-content markdown" itemprop="articleBody">
+          <div class="post-content markdown" itemprop="articleBody" data-widget-title="{{ printf (i18n "a11y.widget") .Title }}">
             <div class="main-content-wrap">
               {{ $content := .Content }}
               {{/* Legacy Hugo excluded manual summaries from HTML article bodies. */}}
@@ -57,6 +57,8 @@
       <div id="bottom-bar" class="post-bottom-bar" data-behavior="{{ .Scratch.Get "sidebarBehavior" }}">
         {{ partial "post/actions.html" . }}
       </div>
-      {{ partial "post/share-options.html" . }}
+      {{ if and (not (eq .Params.showSocial false)) .Site.Params.sharingOptions }}
+        {{ partial "post/share-options.html" . }}
+      {{ end }}
     </div>
 {{ partial "foot.html" . }}

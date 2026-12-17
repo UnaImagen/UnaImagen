@@ -1,0 +1,80 @@
+.skip-to-content {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 200;
+  padding: 0.5rem 1rem;
+  color: white;
+  background: #174e76;
+  transform: translateY(-150%);
+}
+.skip-to-content:focus {
+  color: white;
+  transform: none;
+}
+#btn-open-sidebar,
+#about-btn-close {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  min-width: 24px;
+  min-height: 24px;
+}
+#header #btn-open-sidebar {
+  top: 15px;
+  left: 17px;
+}
+:where(a, button, input):focus-visible,
+#main:focus-visible {
+  outline: 2px solid #155d8d;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+#sidebar a:focus-visible {
+  outline-offset: -3px;
+}
+#main .form-control:focus-visible {
+  outline: 2px solid #155d8d;
+  outline-offset: 3px;
+}
+#main {
+  scroll-margin-top: 60px;
+}
+#main .archive-heading {
+  list-style: none;
+}
+#main .archive-heading .archive-title {
+  text-decoration: none;
+}
+#blog a:not(.link-unstyled, .sidebar-button-link, .header-title-link, .btn, .tag),
+.posts a {
+  color: #0068a0;
+}
+.post-content :is(p, li, td) a,
+.posts p a {
+  text-decoration: underline;
+}
+#header .header-title .header-title-link,
+#main .post .post-meta,
+#main .postShorten .postShorten-meta,
+#footer .copyrights,
+.archive .archive-posts .archive-post .archive-post-date,
+.pagination-bar .pagination .pagination-number,
+.form-control::placeholder {
+  color: #59646e;
+}
+#main .text-color-light,
+#main .btn--default {
+  color: #59646e !important;
+}
+#main a.tag--primary {
+  color: #0068a0 !important;
+  border-color: currentColor;
+}
+#main a.tag--primary:hover,
+#main a.tag--primary:focus-visible {
+  color: white !important;
+  background: #0068a0;
+}
